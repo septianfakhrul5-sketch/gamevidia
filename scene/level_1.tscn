@@ -1,7 +1,7 @@
-[gd_scene format=4 uid="uid://cupy2hdfgg0d"]
+[gd_scene format=4 uid="uid://8352gmfpf8a4"]
 
 [ext_resource type="Texture2D" uid="uid://dwnh8e3gv0gxu" path="res://Asset/Tileset/sky_ruin/PNG/Background/Sky_Ruins_2D_Platformer_Tileset_Background - Layer 00.png" id="1_o8euq"]
-[ext_resource type="PackedScene" uid="uid://by63iecoda0kk" path="res://scene/char.tscn" id="1_tw77e"]
+[ext_resource type="PackedScene" uid="uid://cr301mo36nf0g" path="res://scene/char.tscn" id="1_tw77e"]
 [ext_resource type="Texture2D" uid="uid://du8ryt6km6sqt" path="res://Asset/Tileset/sky_ruin/PNG/Background/Sky_Ruins_2D_Platformer_Tileset_Background - Layer 01.png" id="2_acsws"]
 [ext_resource type="Texture2D" uid="uid://c05menbvqni31" path="res://Asset/Tileset/sky_ruin/PNG/Platfromer/Sky_Ruins_2D_Platformer_Tileset_Platformer - Bonus.png" id="2_ifjy7"]
 [ext_resource type="Texture2D" uid="uid://bxl33cvdsn2ue" path="res://Asset/Tileset/sky_ruin/PNG/Platfromer/Sky_Ruins_2D_Platformer_Tileset_Platformer - Brick 01.png" id="3_1fx5s"]
@@ -61,6 +61,7 @@
 [ext_resource type="Texture2D" uid="uid://bfqcihu0qu8hn" path="res://Asset/Tileset/sky_ruin/PNG/Environment/Sky_Ruins_2D_Platformer_Tileset_Environment - Magic stone 02.png" id="59_oyq3b"]
 [ext_resource type="Texture2D" uid="uid://3ohy5rnxuyyu" path="res://Asset/Tileset/sky_ruin/PNG/Environment/Sky_Ruins_2D_Platformer_Tileset_Environment - Old brick wall.png" id="60_8x75y"]
 [ext_resource type="Texture2D" uid="uid://c3aqkqs5q4nso" path="res://Asset/Tileset/sky_ruin/PNG/Environment/Sky_Ruins_2D_Platformer_Tileset_Environment - Old stone.png" id="61_gi7c2"]
+[ext_resource type="PackedScene" uid="uid://ce6jr5vbho40v" path="res://scene/enemy.tscn" id="62_ixv7a"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_34dg7"]
 texture = ExtResource("34_3cdi5")
@@ -11663,5 +11664,14 @@ tile_set = SubResource("TileSet_14cdr")
 [node name="Main_Characther" parent="." unique_id=704921825 instance=ExtResource("1_tw77e")]
 position = Vector2(241, 617)
 
+[node name="Enemy" parent="." unique_id=27802646 instance=ExtResource("62_ixv7a")]
+position = Vector2(730, 553)
+
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=2100211223]
 tile_set = SubResource("TileSet_htemk")
+
+[node name="Enemy2" parent="." unique_id=469081952 instance=ExtResource("62_ixv7a")]
+position = Vector2(1019, 553)
+
+[node name="Enemy3" parent="." unique_id=1510571688 instance=ExtResource("62_ixv7a")]
+position = Vector2(862, 551)

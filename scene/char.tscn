@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://by63iecoda0kk"]
+[gd_scene format=3 uid="uid://cr301mo36nf0g"]
 
 [ext_resource type="Texture2D" uid="uid://dff68ad5nr2kw" path="res://Asset/Main_Characther/Fire Wizard/Idle.png" id="1_86lsg"]
 [ext_resource type="Script" uid="uid://bux15h86wb7mw" path="res://script/main_char.gd" id="1_bjths"]
@@ -386,8 +386,9 @@ script = ExtResource("1_bjths")
 texture_filter = 1
 position = Vector2(36, -65)
 sprite_frames = SubResource("SpriteFrames_htemk")
-animation = &"jump"
+animation = &"idle"
 autoplay = "idle"
+frame_progress = 0.77125937
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1765805324]
 visible = false
@@ -401,6 +402,8 @@ position_smoothing_enabled = true
 position_smoothing_speed = 8.0
 
 [node name="Attack_area" type="Area2D" parent="CharacterBody2D" unique_id=1350183617]
+collision_layer = 0
+collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D/Attack_area" unique_id=1103946322]
 visible = false

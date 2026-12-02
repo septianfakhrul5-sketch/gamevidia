@@ -1,6 +1,15 @@
 extends CharacterBody2D
 
 # ==================================
+# HEALTH SETTINGS
+# ==================================
+
+const MAX_HEALTH = 100
+var health = MAX_HEALTH
+var invincible = false
+var is_dead = false
+
+# ==================================
 # MOVEMENT SETTINGS
 # ==================================
 
@@ -31,11 +40,6 @@ var is_dashing = false
 var can_dash = true
 var dash_direction = 1
 var has_air_dashed = false
-
-# ==================================
-# MAGIC SETTINGS
-# ==================================
-
 var is_casting = false
 
 # ==================================
@@ -51,6 +55,8 @@ var is_casting = false
 # ==================================
 
 func _ready() -> void:
+
+	add_to_group("player")
 
 	attack_area.monitoring = false
 
@@ -254,3 +260,32 @@ func _on_animation_finished() -> void:
 			is_attacking = false
 
 			attack_area.monitoring = false
+
+# ==================================
+# HEALTH
+# ==================================
+
+func take_damage(amount: int) -> void:
+	if invincible or is_dead:
+		return
+
+	health -= amount
+	print("Player HP: ", health)
+
+	if health <= 0:
+		die()
+		return
+
+	invincible = true
+	player_ui.modulate = Color(1, 1, 1, 0.5)
+	await get_tree().create_timer(0.8).timeout
+	player_ui.modulate = Color.WHITE
+	invincible = false
+
+
+func die() -> void:
+	is_dead = true
+	set_physics_process(false)
+	player_ui.modulate = Color.DARK_RED
+	await get_tree().create_timer(1.0).timeout
+	get_tree().reload_current_scene()
