@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://caofa205m5hio" path="res://Asset/Main_Characther/Fire Wizard/Attack_1.png" id="2_o3djo"]
 [ext_resource type="Texture2D" uid="uid://bu5vwixfv05s6" path="res://Asset/Main_Characther/Fire Wizard/Attack_2.png" id="3_jdgnx"]
 [ext_resource type="Texture2D" uid="uid://d2ydc70enegbv" path="res://Asset/Main_Characther/Fire Wizard/Run.png" id="3_jsjyd"]
+[ext_resource type="Texture2D" uid="uid://dom4esbdr2xow" path="res://Asset/Main_Characther/Fire Wizard/Hurt.png" id="5_376hd"]
 [ext_resource type="Texture2D" uid="uid://uludo3fvu1es" path="res://Asset/Main_Characther/Fire Wizard/Fireball.png" id="7_jdgnx"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1st2q"]
@@ -72,6 +73,18 @@ region = Rect2(512, 0, 128, 128)
 [sub_resource type="AtlasTexture" id="AtlasTexture_yqfh1"]
 atlas = ExtResource("2_jsjyd")
 region = Rect2(640, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vxbn0"]
+atlas = ExtResource("5_376hd")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xv4im"]
+atlas = ExtResource("5_376hd")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o3ybt"]
+atlas = ExtResource("5_376hd")
+region = Rect2(256, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8nlsr"]
 atlas = ExtResource("1_86lsg")
@@ -232,7 +245,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_jslfw")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"dash",
 "speed": 5.0
 }, {
@@ -257,6 +270,20 @@ animations = [{
 }],
 "loop": 0,
 "name": &"death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vxbn0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xv4im")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o3ybt")
+}],
+"loop": 0,
+"name": &"hurt",
 "speed": 5.0
 }, {
 "frames": [{
@@ -368,6 +395,7 @@ animations = [{
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_htemk"]
+radius = 15.0
 height = 62.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_o3djo"]
@@ -388,11 +416,9 @@ position = Vector2(36, -65)
 sprite_frames = SubResource("SpriteFrames_htemk")
 animation = &"idle"
 autoplay = "idle"
-frame_progress = 0.77125937
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1765805324]
-visible = false
-position = Vector2(22, -34)
+position = Vector2(21, -34)
 shape = SubResource("CapsuleShape2D_htemk")
 
 [node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=150032260]
@@ -414,7 +440,7 @@ shape = SubResource("CapsuleShape2D_o3djo")
 position = Vector2(63, -58)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1405844970]
-position = Vector2(72, 681)
+position = Vector2(56, 2265)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1076353761]
 shape = SubResource("WorldBoundaryShape2D_htemk")

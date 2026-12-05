@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bkpo1e6px0vk2"]
+
+[ext_resource type="Script" uid="uid://b6lagvr7ukf0r" path="res://script/checkpoint.gd" id="1_twgsb"]
+[ext_resource type="Texture2D" uid="uid://bjhlnv3vgw2e3" path="res://Asset/Tileset/sky_ruin/PNG/Environment/Sky_Ruins_2D_Platformer_Tileset_Environment - Part wall.png" id="2_rsc5n"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_htemk"]
+size = Vector2(87, 150)
+
+[node name="checkpoint" type="Area2D" unique_id=322180653]
+script = ExtResource("1_twgsb")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=498982776]
+position = Vector2(23, 21)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_rsc5n")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1927096105]
+position = Vector2(21.5, 26)
+shape = SubResource("RectangleShape2D_htemk")

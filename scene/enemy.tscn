@@ -210,6 +210,7 @@ height = 80.0
 [node name="Enemy" type="CharacterBody2D" unique_id=27802646]
 collision_layer = 4
 script = ExtResource("1_b7koy")
+contact_damage = 1
 attack_range = 70.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=431319525]
