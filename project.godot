@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="arkavidia_game"
-run/main_scene="uid://by63iecoda0kk"
+run/main_scene="uid://bhn6i5rs0ij5r"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 

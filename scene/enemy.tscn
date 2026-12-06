@@ -214,13 +214,13 @@ contact_damage = 1
 attack_range = 70.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=431319525]
+position = Vector2(3, -1)
 sprite_frames = SubResource("SpriteFrames_q4lci")
 animation = &"run"
 autoplay = "idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1077452494]
-visible = false
-position = Vector2(-1, 26)
+position = Vector2(9, 26)
 shape = SubResource("CapsuleShape2D_pj0hq")
 
 [node name="DetectionArea" type="Area2D" parent="." unique_id=998437676]
@@ -236,6 +236,7 @@ position = Vector2(10, 28)
 collision_layer = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=862800815]
+visible = false
 shape = SubResource("CapsuleShape2D_ugcl7")
 
 [node name="WallCheck" type="RayCast2D" parent="." unique_id=952195295]
